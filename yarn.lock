@@ -245,7 +245,9 @@ __metadata:
     "@codemirror/state": "npm:^6.7.6"
     "@codemirror/view": "npm:^6.43.14"
     "@emotion/css": "npm:^11.13.5"
+    "@fontsource-variable/figtree": "npm:^5.3.0"
     "@fontsource-variable/inter": "npm:^5.3.0"
+    "@fontsource-variable/nunito": "npm:^5.3.0"
     "@fontsource/redacted-script": "npm:^5.3.0"
     "@internationalized/date": "npm:^3.12.4"
     "@lezer/highlight": "npm:^1.2.5"
@@ -4543,10 +4545,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/figtree@npm:^5.3.0":
+  version: 5.3.0
+  resolution: "@fontsource-variable/figtree@npm:5.3.0"
+  checksum: 10/505c5cfdcebd2c8bab51d45801d6e3cf51dcacfd3571206bd61182c080a938e10560cf78df5efb7b2e18d32bf4a3f7605c6071778a0bcaa6d09265f15430f781
+  languageName: node
+  linkType: hard
+
 "@fontsource-variable/inter@npm:^5.3.0":
   version: 5.3.0
   resolution: "@fontsource-variable/inter@npm:5.3.0"
   checksum: 10/b7d30aa2605cc1b4db5d87ddc06de7b315c7b0e67c919052c8002d11670ee41fc0a0fcb01b7adbe8243bb889230ab61fbc0b0b84d34fd1fd4cf6f6f641a0ff73
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/nunito@npm:^5.3.0":
+  version: 5.3.0
+  resolution: "@fontsource-variable/nunito@npm:5.3.0"
+  checksum: 10/a5f4f8e312e88b82a5bffbf11951d3263b1a186ce148b5c77f507d425cffb2d80930e877a56d3a83619c2249838a442edcfc900197d015593a11b85016afb82b
   languageName: node
   linkType: hard
 

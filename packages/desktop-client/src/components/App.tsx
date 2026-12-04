@@ -32,6 +32,7 @@ import {
   ThemeStyle,
   useTheme,
 } from '#style';
+import { FontStyle } from '#style/ogge/FontStyle';
 import { signOut } from '#users/usersSlice';
 import { ExposeNavigate } from '#util/router-tools';
 
@@ -241,6 +242,7 @@ export function App() {
                       </ErrorBoundary>
                       <ThemeStyle />
                       <CustomThemeStyle />
+                      <FontStyle />
                       <ErrorBoundary FallbackComponent={FatalError}>
                         <Modals />
                       </ErrorBoundary>
