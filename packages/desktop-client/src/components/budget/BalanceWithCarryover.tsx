@@ -8,7 +8,7 @@ import type {
 import { SvgArrowThinRight } from '@actual-app/components/icons/v1';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
-import { css } from '@emotion/css';
+import { css, cx } from '@emotion/css';
 
 import { CellValue, CellValueText } from '#components/spreadsheet/CellValue';
 import { useFeatureFlag } from '#hooks/useFeatureFlag';
@@ -53,6 +53,8 @@ type CellValueChildren = ComponentPropsWithoutRef<typeof CellValue>['children'];
 type ChildrenWithClassName = (
   props: Parameters<CellValueChildren>[0] & {
     className: string;
+    /** Background for the balance pill, tinted by the balance's color */
+    pillBackground: string;
   },
   /**
    * How much of the goal is funded, to draw the goal progress ring beside the
@@ -146,6 +148,20 @@ export function BalanceWithCarryover({
       }),
     });
 
+  // Tint the pill with the balance's own color, YNAB style: green when
+  // funded, grey at zero, red when overspent
+  const getPillBackground = (balanceValue: number) =>
+    `color-mix(in srgb, ${getBalanceAmountStyle(balanceValue).color} 18%, transparent)`;
+
+  const getPillClassName = (balanceValue: number) =>
+    css({
+      display: 'inline-block',
+      padding: '2px 10px',
+      borderRadius: 999,
+      fontWeight: 600,
+      backgroundColor: getPillBackground(balanceValue),
+    });
+
   return (
     <CellValue binding={balance} type="financial" {...props}>
       {({ type, name, value: balanceValue }) => {
@@ -170,6 +186,7 @@ export function BalanceWithCarryover({
                     name,
                     value: balanceValue,
                     className: getDefaultClassName(balanceValue),
+                    pillBackground: getPillBackground(balanceValue),
                   },
                   ringProgress,
                 )
@@ -178,7 +195,10 @@ export function BalanceWithCarryover({
                   type={type}
                   name={name}
                   value={balanceValue}
-                  className={getDefaultClassName(balanceValue)}
+                  className={cx(
+                    getDefaultClassName(balanceValue),
+                    getPillClassName(balanceValue),
+                  )}
                 />
               )}
             </View>

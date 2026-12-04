@@ -10,6 +10,10 @@ import sidebarRedesignLightCss from '@actual-app/components/themes/sidebar-redes
 import type { DarkTheme, Theme } from '@actual-app/core/types/prefs';
 
 import { useGlobalPref } from '#hooks/useGlobalPref';
+import {
+  DEFAULT_DARK_THEME,
+  DEFAULT_LIGHT_THEME,
+} from '#style/ogge/defaultThemes';
 
 import {
   buildCustomThemeCss,
@@ -112,7 +116,9 @@ export function ThemeStyle() {
 
   // Rendered rather than injected from an effect so the CSS variables exist
   // in the same commit as any consumer effect that reads them.
-  const customLightTheme = parseInstalledTheme(installedCustomLightThemeJson);
+  const customLightTheme =
+    parseInstalledTheme(installedCustomLightThemeJson) ??
+    (activeTheme === 'auto' ? DEFAULT_LIGHT_THEME : null);
   const themeColors =
     getBaseThemeColors(customLightTheme?.baseTheme) ??
     getBaseThemeColors(activeTheme === 'auto' ? 'light' : activeTheme);
@@ -185,8 +191,13 @@ export function CustomThemeStyle() {
       buildCustomThemeCss({
         activeTheme,
         darkThemePreference,
-        lightTheme: parseInstalledTheme(installedCustomLightThemeJson),
-        darkTheme: parseInstalledTheme(installedCustomDarkThemeJson),
+        // Ogge's fork: Catppuccin Latte/Mocha unless a theme is installed
+        lightTheme:
+          parseInstalledTheme(installedCustomLightThemeJson) ??
+          (activeTheme === 'auto' ? DEFAULT_LIGHT_THEME : null),
+        darkTheme:
+          parseInstalledTheme(installedCustomDarkThemeJson) ??
+          (activeTheme === 'auto' ? DEFAULT_DARK_THEME : null),
         cssOverride: customCssOverride,
         onError: (label, error) => console.error(label, { error }),
       }),
