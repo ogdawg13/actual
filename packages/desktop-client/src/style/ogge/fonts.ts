@@ -9,17 +9,17 @@ type FontOption = {
   fontFamily: string;
 };
 
-export const DEFAULT_FONT_ID = 'inter';
+export const DEFAULT_FONT_ID = 'figtree';
 
 export const FONT_OPTIONS: readonly FontOption[] = [
   {
     id: 'inter',
-    label: 'Inter (default)',
+    label: 'Inter',
     fontFamily: "'Inter Variable', sans-serif",
   },
   {
     id: 'figtree',
-    label: 'Figtree (YNAB-like)',
+    label: 'Figtree (default)',
     fontFamily: "'Figtree Variable', sans-serif",
   },
   {
@@ -46,8 +46,12 @@ export const FONT_OPTIONS: readonly FontOption[] = [
 ];
 
 export function getFontFamily(id: string | undefined): string | null {
-  if (!id || id === DEFAULT_FONT_ID) {
+  // Inter is the font Actual itself ships with, so it needs no override
+  if (id === 'inter') {
     return null;
   }
-  return FONT_OPTIONS.find(option => option.id === id)?.fontFamily ?? null;
+  return (
+    FONT_OPTIONS.find(option => option.id === (id || DEFAULT_FONT_ID))
+      ?.fontFamily ?? null
+  );
 }
