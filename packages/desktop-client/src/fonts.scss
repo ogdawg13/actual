@@ -1,3 +1,6 @@
 @use '@fontsource/redacted-script';
 @use '@fontsource-variable/inter/wght.css' as *;
 @use '@fontsource-variable/inter/wght-italic.css' as *;
+// Ogge's fork: extra fonts for the font setting
+@use '@fontsource-variable/figtree/wght.css' as figtree;
+@use '@fontsource-variable/nunito/wght.css' as nunito;

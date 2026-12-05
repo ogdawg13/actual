@@ -121,6 +121,9 @@ async function saveGlobalPrefs(prefs: GlobalPrefs) {
       prefs.installedCustomDarkTheme,
     );
   }
+  if (prefs.fontFamily !== undefined) {
+    await asyncStorage.setItem('font-family', prefs.fontFamily);
+  }
   if (prefs.customCssOverride !== undefined) {
     await asyncStorage.setItem('custom-css-override', prefs.customCssOverride);
   }
@@ -161,6 +164,7 @@ async function loadGlobalPrefs(): Promise<GlobalPrefs> {
     'installed-custom-theme': installedCustomLightTheme,
     'installed-custom-dark-theme': installedCustomDarkTheme,
     'custom-css-override': customCssOverride,
+    'font-family': fontFamily,
     'server-self-signed-cert': serverSelfSignedCert,
     syncServerConfig,
     notifyWhenUpdateIsAvailable,
@@ -178,6 +182,7 @@ async function loadGlobalPrefs(): Promise<GlobalPrefs> {
     'installed-custom-theme',
     'installed-custom-dark-theme',
     'custom-css-override',
+    'font-family',
     'server-self-signed-cert',
     'syncServerConfig',
     'notifyWhenUpdateIsAvailable',
@@ -205,6 +210,7 @@ async function loadGlobalPrefs(): Promise<GlobalPrefs> {
     installedCustomLightTheme: installedCustomLightTheme || undefined,
     installedCustomDarkTheme: installedCustomDarkTheme || undefined,
     customCssOverride: customCssOverride || undefined,
+    fontFamily: fontFamily || undefined,
     serverSelfSignedCert: serverSelfSignedCert || undefined,
     syncServerConfig: syncServerConfig || undefined,
     notifyWhenUpdateIsAvailable:

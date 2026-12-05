@@ -87,7 +87,10 @@ export function BalanceCell({
       isIncome={category.is_income}
       CarryoverIndicator={MobileCarryoverIndicator}
     >
-      {({ type, value, className: defaultClassName }, ringProgress) => {
+      {(
+        { type, value, className: defaultClassName, pillBackground },
+        ringProgress,
+      ) => {
         const hasRing = ringProgress != null;
         const amount = (
           <PrivacyFilter>
@@ -118,6 +121,7 @@ export function BalanceCell({
             variant="bare"
             style={{
               ...PILL_STYLE,
+              backgroundColor: pillBackground,
               // AutoTextSize leaves alignItems on the button, so set it back
               ...(hasRing && { gap: 4, alignItems: 'center' }),
               maxWidth: columnWidth,

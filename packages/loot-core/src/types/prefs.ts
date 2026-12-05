@@ -145,6 +145,7 @@ export type GlobalPrefs = Partial<{
   >; // Complete plugin theme metadata
   installedCustomLightTheme?: string; // JSON of InstalledTheme for light custom theme (also used as single custom theme in non-auto mode)
   installedCustomDarkTheme?: string; // JSON of InstalledTheme for auto-mode dark custom theme
+  fontFamily?: string; // Ogge's fork: id of the chosen UI font (see desktop-client style/ogge/fonts.ts)
   customCssOverride?: string; // User-pasted CSS override applied on top of any theme. Empty string or undefined means no override.
   documentDir: string; // Electron only
   serverSelfSignedCert: string; // Electron only
@@ -179,6 +180,7 @@ export type GlobalPrefsJson = Partial<{
   'installed-custom-theme'?: GlobalPrefs['installedCustomLightTheme'];
   'installed-custom-dark-theme'?: GlobalPrefs['installedCustomDarkTheme'];
   'custom-css-override'?: GlobalPrefs['customCssOverride'];
+  'font-family'?: GlobalPrefs['fontFamily'];
   plugins?: string; // "true" or "false"
   'plugin-theme'?: string; // JSON string of complete plugin theme (current selected plugin theme)
   'server-self-signed-cert'?: GlobalPrefs['serverSelfSignedCert'];

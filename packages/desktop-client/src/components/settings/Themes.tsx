@@ -24,6 +24,7 @@ import {
 } from '#style/customThemes';
 import type { InstalledTheme } from '#style/customThemes';
 
+import { FontSettings } from './FontSettings';
 import { SettingsGroup } from './SettingsGroup';
 import { SettingsRow } from './SettingsRow';
 import { ThemeInstaller } from './ThemeInstaller';
@@ -300,6 +301,7 @@ export function ThemeSettings() {
           }
         />
       )}
+      <FontSettings />
     </SettingsGroup>
   );
 }
