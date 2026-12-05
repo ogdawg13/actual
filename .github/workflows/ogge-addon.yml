@@ -1,0 +1,61 @@
+# Ogge's fork: builds the web client on every push to master, publishes it as
+# a release, and points the Home Assistant add-on (branch "ha-addon") at it so
+# Home Assistant offers the update.
+name: Ogge – build web client for HA add-on
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ogge-addon
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository == 'ogdawg13/actual'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up environment
+        uses: ./.github/actions/setup
+        with:
+          download-translations: 'false'
+      - name: Build web client
+        run: yarn build:browser --skip-translations
+      - name: Package
+        id: pkg
+        run: |
+          VERSION="$(jq -r .version packages/desktop-client/package.json)-ogge.${GITHUB_RUN_NUMBER}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          tar -C packages/desktop-client/build -czf actual-web-build.tar.gz .
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+        run: |
+          gh release create "web-$VERSION" actual-web-build.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Webbklient $VERSION" \
+            --notes "Byggd från $GITHUB_SHA. Används av HA-tillägget på grenen ha-addon."
+      - name: Point the add-on at the new build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+        run: |
+          git clone --depth 1 --branch ha-addon \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" addon
+          cd addon
+          sed -i "s/^version: .*/version: ${VERSION}/" actual-budget-ogge/config.yaml
+          sed -i "s/^ARG WEB_VERSION=.*/ARG WEB_VERSION=\"${VERSION}\"/" actual-budget-ogge/Dockerfile
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Webbklient ${VERSION}"
+          git push origin ha-addon

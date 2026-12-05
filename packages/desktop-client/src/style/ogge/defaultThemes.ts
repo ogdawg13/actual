@@ -9,8 +9,8 @@
  */
 import type { InstalledTheme } from '#style/customThemes';
 
-import latteCss from './catppuccin-latte.css?inline';
-import mochaCss from './catppuccin-mocha.css?inline';
+import latteCss from './catppuccin-latte.css?raw';
+import mochaCss from './catppuccin-mocha.css?raw';
 
 export const DEFAULT_LIGHT_THEME: InstalledTheme = {
   id: 'ogge-catppuccin-latte',
