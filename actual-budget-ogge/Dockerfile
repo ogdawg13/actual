@@ -4,7 +4,7 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 # which GitHub Actions publishes as a release (see .github/workflows/ogge-addon.yml
 # on master).
 ARG ACTUAL_VERSION="27.1.0-nightly.20261204"
-ARG WEB_VERSION="26.12.0-ogge.2"
+ARG WEB_VERSION="26.12.0-ogge.3"
 
 # Actual publishes its server to npm with the web client as a dependency, so
 # the whole application arrives as one install and none of the monorepo build
