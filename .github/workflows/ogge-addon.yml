@@ -27,8 +27,10 @@ jobs:
       - name: Set up environment
         uses: ./.github/actions/setup
         with:
-          download-translations: 'false'
+          download-translations: 'true'
       - name: Build web client
+        # Translations are fetched (and incomplete languages removed) by the
+        # setup step above, so the build script does not fetch them again.
         run: yarn build:browser --skip-translations
       - name: Package
         id: pkg
